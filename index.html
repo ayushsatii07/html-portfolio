@@ -1711,6 +1711,9 @@
               other.querySelector(".work-main").setAttribute("aria-expanded", "false");
             }
           });
+          // The floating preview must not cover the case study of an open row.
+          pvActive = false;
+          preview.classList.remove("show");
           if (isOpen) {
             row._openY = window.scrollY;
             if (row._gallery) row._gallery.x = -1;
@@ -1721,6 +1724,7 @@
         if (finePointer && !reduceMotion) {
           row.addEventListener("pointerenter", function (e) {
             if (e.pointerType !== "mouse") return;
+            if (row.classList.contains("open")) return;
             pvArt.className = "pv-art " + row.getAttribute("data-art");
             pvNum.textContent = row.getAttribute("data-pv-num");
             pvName.textContent = row.getAttribute("data-pv-name");
